@@ -963,6 +963,13 @@ services:
             - '@oro_entity.doctrine_helper'
             - '@translator'
 
+    oro_mailchimp.event_listener.static_segment_sync_mode_import_prevalidate:
+        class: Oro\Bundle\MailChimpBundle\EventListener\StaticSegmentSyncModeImportPreValidateListener
+        arguments:
+            - '@oro_mailchimp.provider.static_segment_sync_mode_choices'
+        tags:
+            - { name: kernel.event_listener, event: oro_config.importexport.settings_import_prevalidate.oro_mailchimp.static_segment_sync_mode, method: onPreValidate }
+
     oro_mailchimp.event_listener.members_to_update_on_entity_change_listener:
         class: Oro\Bundle\MailChimpBundle\EventListener\MailchimpMembersToUpdateOnEntityChangeListener
         arguments:
