@@ -48,11 +48,6 @@ trusted_data:
             createSubordinateIterator:
                 marketingListEmailEntity: true
                 memberEntity: true
-        Oro\Bundle\MailChimpBundle\Acl\Voter\MarketingListStateItemVoter:
-            getQueryBuilder:
-                marketingListClassName: true
-                memberClassName: true
-                subscriberListClassName: true
         Oro\Bundle\MailChimpBundle\ImportExport\Processor\RemoveProcessor:
             createQueryBuilder:
                 entityName: true
